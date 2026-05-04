@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================================================
+       GOOGLE SCHOLAR INDEXING META TAGS (DO NOT REMOVE THESE)
+       Google Scholar bot reads these specific tag names
+  ================================================================ -->
+  <meta name="citation_title" content="A Review of Intelligent Browser Extensions for Detecting Unsafe Website Permissions Using Machine Learning">
+  <meta name="citation_author" content="Ali, Muhammad">
+  <meta name="citation_author" content="Ishaq, Muhammad">
+  <meta name="citation_author" content="Mukhtiar, Asima">
+  <meta name="citation_author" content="ul Abiden, Zain">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="Conference on Information &amp; Communication Engineering">
+  <meta name="citation_pdf_url" content="https://muhammadali.github.io/browser-security-review/paper.pdf">
+  <meta name="citation_abstract_html_url" content="https://muhammadali.github.io/browser-security-review/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="Browser Security; Unsafe Permissions; Phishing Detection; Machine Learning; Domain Age Analysis; JavaScript Monitoring">
+  <meta name="citation_issn" content="">
+
+  <!-- Dublin Core (secondary indexing signals) -->
+  <meta name="DC.title" content="A Review of Intelligent Browser Extensions for Detecting Unsafe Website Permissions Using Machine Learning">
+  <meta name="DC.creator" content="Muhammad Ali">
+  <meta name="DC.creator" content="Muhammad Ishaq">
+  <meta name="DC.creator" content="Asima Mukhtiar">
+  <meta name="DC.creator" content="Zain ul Abiden">
+  <meta name="DC.subject" content="Browser Security, Machine Learning, Phishing Detection">
+  <meta name="DC.description" content="A literature review examining intelligent web browser safety systems utilizing machine learning classifiers for automated identification of malicious websites based on multi-feature analysis.">
+  <meta name="DC.publisher" content="The Islamia University of Bahawalpur">
+  <meta name="DC.date" content="2025">
+  <meta name="DC.type" content="Text">
+  <meta name="DC.format" content="application/pdf">
+  <meta name="DC.language" content="en">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="A Review of Intelligent Browser Extensions for Detecting Unsafe Website Permissions Using Machine Learning">
+  <meta property="og:description" content="Literature review examining ML-based browser security extensions for detecting malicious websites through multi-feature analysis including JavaScript monitoring, domain age, and SSL inspection.">
+  <meta property="og:type" content="article">
+
+  <title>A Review of Intelligent Browser Extensions for Detecting Unsafe Website Permissions Using Machine Learning</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --ink-muted: #4a4a6a;
+      --ink-light: #8888aa;
+      --paper: #faf8f4;
+      --paper-warm: #f2ede3;
+      --accent: #c0392b;
+      --accent-soft: #e8d5d2;
+      --rule: #d4cec4;
+      --gold: #b8860b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      padding: 14px 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .site-header a { color: var(--accent-soft); text-decoration: none; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--ink);
+      padding: 72px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.015) 40px,
+        rgba(255,255,255,0.015) 41px
+      );
+    }
+    .hero-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .paper-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .paper-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+    .paper-id {
+      background: var(--accent);
+      color: white;
+      padding: 2px 10px;
+      border-radius: 2px;
+      font-size: 9px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 36px;
+    }
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .author-card {
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 14px 16px;
+      border-radius: 4px;
+    }
+    .author-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .author-dept {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .author-email {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+    .institution-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.08em;
+      padding: 10px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ── DOWNLOAD BAR ── */
+    .download-bar {
+      background: var(--accent);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .download-bar span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.1em;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 10px 22px;
+      border-radius: 2px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-download:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .btn-download svg { width: 14px; height: 14px; }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* Abstract */
+    .abstract-block {
+      background: var(--paper-warm);
+      border-left: 3px solid var(--accent);
+      padding: 28px 32px;
+      margin-bottom: 48px;
+      border-radius: 0 4px 4px 0;
+    }
+    .abstract-block p {
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
+    /* Keywords */
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 48px;
+    }
+    .kw {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 2px;
+    }
+
+    /* Info grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+    .info-cell {
+      background: var(--paper);
+      padding: 20px 22px;
+    }
+    .info-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 6px;
+    }
+    .info-value {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* Cite box */
+    .cite-box {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 24px 28px;
+      border-radius: 4px;
+      margin-bottom: 48px;
+      position: relative;
+    }
+    .cite-box .cite-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 12px;
+    }
+    .cite-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+    }
+    .copy-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: var(--paper);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 6px 14px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+    /* Topics */
+    .topics-list { list-style: none; margin-bottom: 48px; }
+    .topics-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 15px;
+    }
+    .topics-list li:last-child { border-bottom: none; }
+    .topic-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 32px 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+    .site-footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 20px 40px; }
+      .abstract-block { padding: 20px; }
+      .main { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  The Islamia University of Bahawalpur &nbsp;·&nbsp; Dept. of Information &amp; Communication Engineering &nbsp;·&nbsp; <a href="paper.pdf">PDF Available</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="paper-label">
+      <span class="paper-id">Paper ID: 49</span>
+      Research Article · 2025
+    </div>
+    <h1>A Review of Intelligent Browser Extensions for Detecting Unsafe Website Permissions Using Machine Learning</h1>
+
+    <div class="authors-grid">
+      <div class="author-card">
+        <div class="author-name">Muhammad Ali</div>
+        <div class="author-dept">Dept. of Information &amp; Communication Engineering</div>
+        <div class="author-email">malimul00786@gmail.com</div>
+      </div>
+      <div class="author-card">
+        <div class="author-name">Muhammad Ishaq</div>
+        <div class="author-dept">Dept. of Information &amp; Communication Engineering</div>
+        <div class="author-email">malikishaq5657@gmail.com</div>
+      </div>
+      <div class="author-card">
+        <div class="author-name">Asima Mukhtiar</div>
+        <div class="author-dept">Dept. of Information &amp; Communication Engineering</div>
+        <div class="author-email">asmamukhtiar211@gmail.com</div>
+      </div>
+      <div class="author-card">
+        <div class="author-name">Zain ul Abiden</div>
+        <div class="author-dept">Dept. of Information &amp; Communication Engineering</div>
+        <div class="author-email">engr.zain@iub.edu.pk</div>
+      </div>
+    </div>
+
+    <div class="institution-badge">
+      The Islamia University of Bahawalpur, Bahawalpur, Pakistan
+    </div>
+  </div>
+</section>
+
+<div class="download-bar">
+  <span>FULL TEXT AVAILABLE</span>
+  <a class="btn-download" href="paper.pdf" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download PDF
+  </a>
+  <a class="btn-download" href="paper.pdf" target="_blank">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    View Online
+  </a>
+</div>
+
+<main class="main">
+
+  <!-- Abstract -->
+  <div class="section-title">Abstract</div>
+  <div class="abstract-block">
+    <p>
+      The rising use of web services has led to a massive exposure of users to malicious websites that exploit unsafe permissions, insecure scripts, and domain features. Conventional web browser safety features have long depended on static blacklisting or manual analysis, which have proved inefficient against the constantly evolving nature of web threats like phishing attacks, rogue domains, and malicious JavaScript injections. This literature review examines existing research efforts from 2020 to 2025 regarding the development of intelligent web browser safety systems that utilize machine learning classifiers for the automated identification of malicious websites based on multi-feature analysis. Upon examining the literature available regarding the identification of dubious JavaScript code, domain aging verification, the evaluation of HTTPS and SSL certificate information, and the whitelisting of trusted websites, the research indicates the importance of the use of a package of multiple intelligent web browser safety features together with machine learning classifiers.
+    </p>
+  </div>
+
+  <!-- Keywords -->
+  <div class="section-title">Index Terms</div>
+  <div class="keywords">
+    <span class="kw">Browser Security</span>
+    <span class="kw">Unsafe Permissions</span>
+    <span class="kw">Phishing Detection</span>
+    <span class="kw">Machine Learning</span>
+    <span class="kw">Domain Age Analysis</span>
+    <span class="kw">JavaScript Monitoring</span>
+  </div>
+
+  <!-- Publication Info -->
+  <div class="section-title">Publication Details</div>
+  <div class="info-grid">
+    <div class="info-cell">
+      <div class="info-label">Paper ID</div>
+      <div class="info-value">49 (Camera Ready)</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Year</div>
+      <div class="info-value">2025</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Institution</div>
+      <div class="info-value">Islamia University of Bahawalpur</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Department</div>
+      <div class="info-value">Info. &amp; Comm. Engineering</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Review Period</div>
+      <div class="info-value">2020–2025</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Language</div>
+      <div class="info-value">English</div>
+    </div>
+  </div>
+
+  <!-- Cite -->
+  <div class="section-title">How to Cite</div>
+  <div class="cite-box">
+    <div class="cite-label">IEEE Format</div>
+    <div class="cite-text" id="cite-text">M. Ali, M. Ishaq, A. Mukhtiar, and Z. ul Abiden, "A Review of Intelligent Browser Extensions for Detecting Unsafe Website Permissions Using Machine Learning," The Islamia University of Bahawalpur, Bahawalpur, Pakistan, 2025.</div>
+    <button class="copy-btn" onclick="copyCite()">COPY</button>
+  </div>
+
+  <!-- Topics covered -->
+  <div class="section-title">Topics Covered</div>
+  <ul class="topics-list">
+    <li><span class="topic-num">01</span> Machine Learning-Based Website Classification (Logistic Regression, SVM, Random Forests, Neural Networks)</li>
+    <li><span class="topic-num">02</span> Suspicious JavaScript Detection — static &amp; dynamic analysis of eval(), document.write(), and DOM manipulation</li>
+    <li><span class="topic-num">03</span> Domain Age &amp; WHOIS-Based Verification for newly registered malicious domains</li>
+    <li><span class="topic-num">04</span> HTTPS and SSL Certificate Analysis — validity, issuer trust, and expiry inspection</li>
+    <li><span class="topic-num">05</span> Trusted Website Whitelisting &amp; Content-Based Detection using visual similarity</li>
+    <li><span class="topic-num">06</span> Proposed Unified Multi-Module Architecture integrating all detection signals</li>
+    <li><span class="topic-num">07</span> Research Challenges — adversarial robustness, privacy, cross-browser compatibility</li>
+  </ul>
+
+  <!-- Key findings -->
+  <div class="section-title">Key Findings</div>
+  <div class="info-grid" style="margin-bottom:0">
+    <div class="info-cell">
+      <div class="info-label">Single-Factor ML Accuracy</div>
+      <div class="info-value" style="font-size:22px;font-family:'Playfair Display',serif;color:var(--accent)">92%</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Ensemble (3 features)</div>
+      <div class="info-value" style="font-size:22px;font-family:'Playfair Display',serif;color:var(--accent)">95%</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Ensemble (5+ features)</div>
+      <div class="info-value" style="font-size:22px;font-family:'Playfair Display',serif;color:var(--accent)">97%</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">False Positive Rate (Ensemble 5+)</div>
+      <div class="info-value" style="font-size:22px;font-family:'Playfair Display',serif;color:var(--accent)">&lt;1.5%</div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div style="margin-bottom:8px">
+    The Islamia University of Bahawalpur · Department of Information &amp; Communication Engineering
+  </div>
+  <div>
+    <a href="paper.pdf">Full PDF</a> &nbsp;·&nbsp;
+    <a href="mailto:engr.zain@iub.edu.pk">Contact Corresponding Author</a>
+  </div>
+</footer>
+
+<script>
+  function copyCite() {
+    const text = document.getElementById('cite-text').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'COPIED!';
+      setTimeout(() => btn.textContent = 'COPY', 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
